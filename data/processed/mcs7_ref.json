@@ -1,0 +1,50 @@
+{
+ "rho0.0_MCS6": {
+  "g": 1,
+  "r": 1.11,
+  "keq": 2,
+  "verdict": "SD"
+ },
+ "rho0.0_MCS5": {
+  "g": 2,
+  "r": 1.25,
+  "keq": 2,
+  "verdict": "SD"
+ },
+ "rho0.0_MCS4": {
+  "g": 6,
+  "r": 1.67,
+  "keq": 8,
+  "verdict": "SD"
+ },
+ "rho0.0_MCS3": {
+  "g": 10,
+  "r": 2.5,
+  "keq": 32,
+  "verdict": "SD"
+ },
+ "rho0.95_MCS6": {
+  "g": 1,
+  "r": 1.11,
+  "keq": 4,
+  "verdict": "SD"
+ },
+ "rho0.95_MCS5": {
+  "g": 2,
+  "r": 1.25,
+  "keq": 8,
+  "verdict": "SD"
+ },
+ "rho0.95_MCS4": {
+  "g": 6,
+  "r": 1.67,
+  "keq": 32,
+  "verdict": "SD"
+ },
+ "rho0.95_MCS3": {
+  "g": 10,
+  "r": 2.5,
+  "keq": ">64",
+  "verdict": "SD"
+ }
+}

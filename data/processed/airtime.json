@@ -1,0 +1,107 @@
+{
+ "rates": {
+  "MCS0": 8.6,
+  "MCS1": 17.2,
+  "MCS2": 25.8,
+  "MCS3": 34.4,
+  "MCS4": 51.6,
+  "MCS5": 68.8,
+  "MCS6": 77.4,
+  "MCS7": 86.0,
+  "MCS8": 103.2,
+  "MCS9": 114.7,
+  "MCS10": 129.0,
+  "MCS11": 143.4
+ },
+ "ratio_to_mcs0": {
+  "MCS0": 1.0,
+  "MCS1": 0.5,
+  "MCS2": 0.33,
+  "MCS3": 0.25,
+  "MCS4": 0.17,
+  "MCS5": 0.12,
+  "MCS6": 0.11,
+  "MCS7": 0.1,
+  "MCS8": 0.08,
+  "MCS9": 0.07,
+  "MCS10": 0.07,
+  "MCS11": 0.06
+ },
+ "decision": {
+  "rho0.0_g3.0": {
+   "r": 2,
+   "keq": 2,
+   "verdict": "RP"
+  },
+  "rho0.0_g6.0": {
+   "r": 4,
+   "keq": 8,
+   "verdict": "SD"
+  },
+  "rho0.0_g9.0": {
+   "r": 8,
+   "keq": 16,
+   "verdict": "SD"
+  },
+  "rho0.5_g3.0": {
+   "r": 2,
+   "keq": 4,
+   "verdict": "SD"
+  },
+  "rho0.5_g6.0": {
+   "r": 4,
+   "keq": 8,
+   "verdict": "SD"
+  },
+  "rho0.5_g9.0": {
+   "r": 8,
+   "keq": 16,
+   "verdict": "SD"
+  },
+  "rho0.8_g3.0": {
+   "r": 2,
+   "keq": 4,
+   "verdict": "SD"
+  },
+  "rho0.8_g6.0": {
+   "r": 4,
+   "keq": 16,
+   "verdict": "SD"
+  },
+  "rho0.8_g9.0": {
+   "r": 8,
+   "keq": 32,
+   "verdict": "SD"
+  },
+  "rho0.95_g3.0": {
+   "r": 2,
+   "keq": 16,
+   "verdict": "SD"
+  },
+  "rho0.95_g6.0": {
+   "r": 4,
+   "keq": 32,
+   "verdict": "SD"
+  },
+  "rho0.95_g9.0": {
+   "r": 8,
+   "keq": null,
+   "verdict": "SD"
+  },
+  "rho0.99_g3.0": {
+   "r": 2,
+   "keq": 32,
+   "verdict": "SD"
+  },
+  "rho0.99_g6.0": {
+   "r": 4,
+   "keq": null,
+   "verdict": "SD"
+  },
+  "rho0.99_g9.0": {
+   "r": 8,
+   "keq": null,
+   "verdict": "SD"
+  }
+ }
+}
