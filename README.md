@@ -4,10 +4,9 @@
 **Repository version:** v1.1.0 (updated 2026-12-16)
 **Repository:** https://github.com/w768357429-lang/ebcs-coverage-scaling
 
-**Version history:** v1.0.0 (2026-12-06) was submitted to *Annals of Telecommunications* and
-rejected on 2026-12-16; it is no longer under consideration there. v1.1.0 fixes the
-duty-cycle/airtime exchange analysis, uses exact integer K_eq and equal-budget comparisons,
-and aligns the theta fit and reproduction files with the revised manuscript.
+**Version note:** v1.1.0 aligns the duty-cycle/airtime exchange analysis, exact integer
+K_eq and equal-budget comparisons, the theta fit, and the reproduction files with the
+current manuscript.
 
 Code and data for the paper. The study asks whether an IEEE 802.11bc Enhanced Broadcast
 Service access point should repeat a frame `K` times at a given MCS or transmit it once with
@@ -103,7 +102,7 @@ the column and key meanings.
   title  = {Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc},
   year   = {2026},
   version = {1.1.0},
-  note   = {Code and data for the manuscript prepared for Wireless Networks; v1.0.0 was submitted to Annals of Telecommunications}
+  note   = {Code and data for the manuscript prepared for Wireless Networks}
 }
 ```
 
