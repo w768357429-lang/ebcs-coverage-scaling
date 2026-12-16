@@ -7,9 +7,10 @@ MCS7 reference (-64 dBm, 86.0 Mb/s). Steps:
    MCS7 -> MCS3: 10 dB, r = 86.0/34.4 = 2.50
 """
 import json
+from pathlib import Path
 import numpy as np
 
-ROOT = r"E:\DSHData\workspace\annals-gate"
+ROOT = Path.cwd()
 SEED = 20261205
 N = 40_000
 SIGMA = 6.0
@@ -49,5 +50,7 @@ for rho in (0.0, 0.95):
         out[f"rho{rho}_{name}"] = {"g": g, "r": r, "keq": keq, "verdict": verdict}
     print(f"rho={rho}: " + " | ".join(row))
 
-json.dump(out, open(ROOT + "/data/processed/mcs7_ref.json", "w"), indent=1)
+out_path = ROOT / "data" / "processed" / "mcs7_ref.json"
+out_path.parent.mkdir(parents=True, exist_ok=True)
+json.dump(out, open(out_path, "w"), indent=1)
 print("wrote data/mcs7_ref.json")
