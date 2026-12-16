@@ -1,13 +1,30 @@
 import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-matplotlib.rcParams["pdf.fonttype"] = 42
-matplotlib.rcParams["ps.fonttype"] = 42
+matplotlib.use("pgf")
+import matplotlib.backends.backend_pgf as backend_pgf
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+
+class _RetryTemporaryDirectory(tempfile.TemporaryDirectory):
+    def cleanup(self):
+        if self._finalizer.detach() or os.path.exists(self.name):
+            for _ in range(10):
+                try:
+                    self._rmtree(self.name, ignore_errors=False)
+                    return
+                except OSError:
+                    time.sleep(0.5)
+            self._rmtree(self.name, ignore_errors=True)
+
+backend_pgf.TemporaryDirectory = _RetryTemporaryDirectory
 
 ROOT = Path.cwd()
 IN_JSON = Path("data/processed") / "equal_budget.json"
@@ -15,7 +32,11 @@ OUT_PDF = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/figures/fig2.
 OUT_PNG = OUT_PDF.with_name(OUT_PDF.stem + "_preview.png")
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "pgf.texsystem": "pdflatex",
+    "pgf.rcfonts": False,
+    "text.usetex": True,
+    "font.family": "serif",
+    "axes.unicode_minus": False,
     "font.size": 9.2,
     "axes.labelsize": 9.6,
     "xtick.labelsize": 8.6,
@@ -70,5 +91,7 @@ fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8.4,
            handlelength=1.8, columnspacing=0.9, handletextpad=0.45)
 OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT_PDF)
-fig.savefig(OUT_PNG, dpi=220)
+if shutil.which("pdftoppm"):
+    subprocess.run(["pdftoppm", "-png", "-r", "220", "-singlefile",
+                    str(OUT_PDF), str(OUT_PNG.with_suffix(""))], check=True)
 print("wrote", OUT_PDF)

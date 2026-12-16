@@ -1,20 +1,41 @@
 import csv
 import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-matplotlib.rcParams["pdf.fonttype"] = 42
-matplotlib.rcParams["ps.fonttype"] = 42
+matplotlib.use("pgf")
+import matplotlib.backends.backend_pgf as backend_pgf
 import matplotlib.pyplot as plt
+
+class _RetryTemporaryDirectory(tempfile.TemporaryDirectory):
+    def cleanup(self):
+        if self._finalizer.detach() or os.path.exists(self.name):
+            for _ in range(10):
+                try:
+                    self._rmtree(self.name, ignore_errors=False)
+                    return
+                except OSError:
+                    time.sleep(0.5)
+            self._rmtree(self.name, ignore_errors=True)
+
+backend_pgf.TemporaryDirectory = _RetryTemporaryDirectory
 
 ROOT = Path.cwd()
 OUT_PDF = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/figures/fig1.pdf")
 OUT_PNG = OUT_PDF.with_name(OUT_PDF.stem + "_preview.png")
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "pgf.texsystem": "pdflatex",
+    "pgf.rcfonts": False,
+    "text.usetex": True,
+    "font.family": "serif",
+    "axes.unicode_minus": False,
     "font.size": 9.4,
     "axes.labelsize": 10.2,
     "xtick.labelsize": 8.8,
@@ -38,7 +59,8 @@ styles = {
     0.95: ("#D55E00", "v", ":"),
     0.99: ("#CC79A7", "D", (0, (3, 1, 1, 1))),
 }
-fig, ax = plt.subplots(1, 2, figsize=(5.4, 2.15), layout="constrained")
+fig, ax = plt.subplots(1, 2, figsize=(5.4, 2.15))
+fig.subplots_adjust(left=0.105, right=0.985, top=0.95, bottom=0.24, wspace=0.42)
 for rho in rhos:
     sel = sorted([r for r in rows if r["rho"] == rho and r["sigma"] == 6.0
                   and r["gain_db"] == 0.0 and r["p_awake"] == 1.0], key=lambda r: r["K"])
@@ -74,12 +96,14 @@ ax[1].set_yticklabels(["1", "10", "100"])
 ax[1].set_xticks(x)
 ax[1].set_xticklabels(labels)
 ax[1].set_xlabel("shadowing correlation $\\rho$")
-ax[1].set_ylabel("$K_{\\mathrm{eq}}$ for $+6$~dB (copies)")
+ax[1].set_ylabel("$K_{\\mathrm{eq}}$ for $+6$ dB (copies)")
 ax[1].grid(alpha=0.25, axis="y")
 ax[1].legend(loc="upper left", frameon=True, borderpad=0.3, fontsize=9.6,
              handlelength=1.3, handletextpad=0.4)
 
 OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT_PDF)
-fig.savefig(OUT_PNG, dpi=220)
+if shutil.which("pdftoppm"):
+    subprocess.run(["pdftoppm", "-png", "-r", "220", "-singlefile",
+                    str(OUT_PDF), str(OUT_PNG.with_suffix(""))], check=True)
 print("wrote", OUT_PDF)
