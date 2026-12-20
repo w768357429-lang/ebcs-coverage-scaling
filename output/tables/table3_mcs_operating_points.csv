@@ -1,0 +1,9 @@
+mcs,sensitivity_dbm,phy_rate_mbps
+MCS0,-82,8.6
+MCS1,-79,17.2
+MCS2,-77,25.8
+MCS3,-74,34.4
+MCS4,-70,51.6
+MCS5,-66,68.8
+MCS6,-65,77.4
+MCS7,-64,86.0
