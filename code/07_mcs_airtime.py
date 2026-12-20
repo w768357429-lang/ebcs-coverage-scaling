@@ -1,9 +1,10 @@
 """MCS sensitivity and PHY-rate constants used in Table 3.
 
 802.11ax 20 MHz minimum input sensitivity (IEEE Std 802.11ax-2021,
-Table 27-51) and the associated PHY rates. The exact K_eq table is produced by
-code/11_exchange_recompute.py and stored in data/processed/keq_tail.json; this
-script intentionally writes only the MCS operating-point constants.
+Table 27-51) and the associated PHY rates. The exact K_eq
+exchange table is produced from data/processed/keq_tail.json (see scripts/mcs_airtime.py
+and scripts/aris_verify/run_audit.py); this script intentionally writes only
+the MCS operating-point constants so no grid-truncated K_eq table can reappear.
 """
 import json
 from pathlib import Path

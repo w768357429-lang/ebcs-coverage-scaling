@@ -1,4 +1,4 @@
-"""Co-channel interference model for the coverage and exchange checks.
+"""E. Documented co-channel interference model for the revision (tech stage).
 
 Model (now fully specified so Table 5 is reproducible):
   - n_int interferers placed uniformly at distance U(10,400) m from the receiver;

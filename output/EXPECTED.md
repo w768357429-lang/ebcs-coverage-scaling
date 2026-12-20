@@ -14,9 +14,7 @@ largest 95% binomial half-width is 0.0049 and the paper reports standard error <
 | Table 6 (theta + ESS baselines) | `table6_theta.csv` | rho = 0.5: theta = 0.95, MAE fit = 0.0118, held-out = 0.0123, ESS MAE = 0.1354; rho = 0.99: theta = 0.53, MAE fit = 0.1062, held-out = 0.1119, ESS MAE = 0.3420 |
 | Table 7 (interference) | `table7_interference.csv` | no interference: 0.29495, 0.401525, 0.5272, 3.9 pp/doubling; 10 bursty q = 0.1: 0.225025, 0.379675, 0.501725, 4.6 pp/doubling |
 
-Figure 1 is written to `output/figures/fig1.pdf` by `code/09_figure.py` (panels: coverage
-vs K; exact K_eq for one +6 dB copy at p_a = 1 and p_a = 0.3). Figure 2 is written to
-`output/figures/fig2.pdf` by `code/13_equal_budget_figure.py` (equal-airtime-budget
-coverage at p_a = 1 and p_a = 0.3).
+Figure 1 is written to `output/figures/fig1.pdf` (panels: coverage vs K; exact K_eq for one
++6 dB copy at p_a = 1 and p_a = 0.3).
 
 Numbers are rounded to four decimals in the CSVs; the manuscript rounds further.

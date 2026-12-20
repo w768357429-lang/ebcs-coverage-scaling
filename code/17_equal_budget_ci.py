@@ -1,7 +1,7 @@
 """Paired receiver-bootstrap intervals for the equal-airtime-budget table.
 
 Re-simulates the rho = 0.8 curves with the same seed and draw order as
-code/11_exchange_recompute.py, checks the point estimates against
+code/11_reviewer_recompute.py, checks the point estimates against
 data/processed/equal_budget.json, then resamples receivers with replacement
 (B = 2000, bootstrap seed 20261219) to quantify the winner-versus-runner-up
 margin in each budget row.
