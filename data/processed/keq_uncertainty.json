@@ -1,0 +1,576 @@
+{
+ "method": "paired receiver bootstrap (resample receivers with replacement)",
+ "base_seed": 20261205,
+ "bootstrap_seed": 20261219,
+ "N": 40000,
+ "B": 2000,
+ "sigma": 6.0,
+ "kmax": 512,
+ "by_pa": {
+  "1.0": {
+   "0.0": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 5,
+     "boot_median": 5.0,
+     "ci95": [
+      5,
+      5
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 7,
+     "boot_median": 7.0,
+     "ci95": [
+      6,
+      7
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 12,
+     "boot_median": 12.0,
+     "ci95": [
+      12,
+      12
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 32,
+     "boot_median": 32.0,
+     "ci95": [
+      31,
+      33
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.5": {
+    "3.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 4,
+     "boot_median": 4.0,
+     "ci95": [
+      4,
+      4
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 7,
+     "boot_median": 7.0,
+     "ci95": [
+      7,
+      7
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 9,
+     "boot_median": 9.0,
+     "ci95": [
+      9,
+      9
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 16,
+     "boot_median": 16.0,
+     "ci95": [
+      15,
+      16
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 41,
+     "boot_median": 41.0,
+     "ci95": [
+      39,
+      42
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.8": {
+    "3.0": {
+     "k_eq_int": 4,
+     "boot_median": 4.0,
+     "ci95": [
+      4,
+      4
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 6,
+     "boot_median": 6.0,
+     "ci95": [
+      6,
+      6
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 11,
+     "boot_median": 11.0,
+     "ci95": [
+      11,
+      12
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 15,
+     "boot_median": 15.0,
+     "ci95": [
+      14,
+      16
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 27,
+     "boot_median": 27.0,
+     "ci95": [
+      26,
+      28
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 67,
+     "boot_median": 68.0,
+     "ci95": [
+      65,
+      70
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.95": {
+    "3.0": {
+     "k_eq_int": 9,
+     "boot_median": 9.0,
+     "ci95": [
+      9,
+      10
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 15,
+     "boot_median": 15.0,
+     "ci95": [
+      14,
+      15
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 31,
+     "boot_median": 31.0,
+     "ci95": [
+      30,
+      32
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 42,
+     "boot_median": 42.0,
+     "ci95": [
+      41,
+      44
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 79,
+     "boot_median": 79.0,
+     "ci95": [
+      76,
+      82
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 189,
+     "boot_median": 189.0,
+     "ci95": [
+      182,
+      195
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.99": {
+    "3.0": {
+     "k_eq_int": 30,
+     "boot_median": 30.0,
+     "ci95": [
+      28,
+      31
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 53,
+     "boot_median": 53.0,
+     "ci95": [
+      50,
+      55
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 120,
+     "boot_median": 120.0,
+     "ci95": [
+      116,
+      124
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 167,
+     "boot_median": 168.0,
+     "ci95": [
+      161,
+      174
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 326,
+     "boot_median": 326.0,
+     "ci95": [
+      316,
+      340
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": ">512",
+     "boot_median": 513.0,
+     "ci95": [
+      513,
+      513
+     ],
+     "ci95_over_512": true
+    }
+   }
+  },
+  "0.3": {
+   "0.0": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.5": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.8": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      4
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.95": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 4,
+     "boot_median": 4.0,
+     "ci95": [
+      3,
+      4
+     ],
+     "ci95_over_512": false
+    }
+   },
+   "0.99": {
+    "3.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "4.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "6.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "7.0": {
+     "k_eq_int": 2,
+     "boot_median": 2.0,
+     "ci95": [
+      2,
+      2
+     ],
+     "ci95_over_512": false
+    },
+    "9.0": {
+     "k_eq_int": 3,
+     "boot_median": 3.0,
+     "ci95": [
+      3,
+      3
+     ],
+     "ci95_over_512": false
+    },
+    "12.0": {
+     "k_eq_int": 4,
+     "boot_median": 4.0,
+     "ci95": [
+      3,
+      4
+     ],
+     "ci95_over_512": false
+    }
+   }
+  }
+ },
+ "table2_max_ci95_halfwidth": 12
+}
