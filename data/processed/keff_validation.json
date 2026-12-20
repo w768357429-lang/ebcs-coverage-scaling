@@ -1,0 +1,27 @@
+{
+ "0.0": {
+  "MAE_Keff": 0.0011,
+  "MAE_naive_K": 0.0011,
+  "max_abs_err_Keff": 0.0047
+ },
+ "0.5": {
+  "MAE_Keff": 0.1354,
+  "MAE_naive_K": 0.0147,
+  "max_abs_err_Keff": 0.3108
+ },
+ "0.8": {
+  "MAE_Keff": 0.2401,
+  "MAE_naive_K": 0.0428,
+  "max_abs_err_Keff": 0.5444
+ },
+ "0.95": {
+  "MAE_Keff": 0.3145,
+  "MAE_naive_K": 0.0928,
+  "max_abs_err_Keff": 0.6983
+ },
+ "0.99": {
+  "MAE_Keff": 0.342,
+  "MAE_naive_K": 0.1377,
+  "max_abs_err_Keff": 0.6701
+ }
+}
