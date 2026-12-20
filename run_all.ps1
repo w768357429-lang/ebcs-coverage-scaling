@@ -6,9 +6,9 @@ python code/02_tail_growth.py
 python code/03_theta_fit.py
 python code/04_keff_validation.py
 python code/05_interference.py
-python code/11_exchange_recompute.py
+python code/11_reviewer_recompute.py
 python code/12_single_vs_population.py
-python code/06_density_exchange_checks.py
+python code/06_revision_checks.py
 python code/07_mcs_airtime.py
 python code/08_mcs7_reference.py
 python code/09_figure.py

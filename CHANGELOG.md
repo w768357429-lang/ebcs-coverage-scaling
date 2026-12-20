@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.2 — 2026-12-20
+
+- Extended `code/16_robustness_checks.py` and `data/processed/robustness_checks.json`: interference K_eq and B=16 checks across rho in {0.8, 0.95, 0.99} and pa in {1, 0.3}; block wake-gate checks across pa in {0.3, 0.1} and rho in {0.5, 0.8, 0.95, 0.99}.
+- Updated the manuscript robustness statements to report the extended range, the theta MAE reduction, and the copy-spacing interpretation of rho; aligned Data availability with the repository version.
+
 ## v1.2.1 — 2026-12-20
 
 - Fixed `code/10_tables.py` Table 5 filter to select sigma = 6 dB, so `output/tables/table5_duty_cycle.csv` matches the manuscript and `EXPECTED.md`.
