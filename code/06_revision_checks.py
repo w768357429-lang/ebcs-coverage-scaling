@@ -1,4 +1,4 @@
-"""Revision simulations for the AoT major revision (tech stage).
+"""Additional simulations for the coverage and exchange analysis.
 
 Produces, in one pass:
   A. distance-distribution sensitivity (uniform / area-uniform / log-uniform)
@@ -84,7 +84,7 @@ def cov(rho, g, K, pa=1.0, sigma=6.0):
 
 KS = [1, 2, 4, 8, 16, 32, 64]
 B = {}
-print("\nB. K_eq (exact integer search to K=512 when keq_tail.json exists)")
+print("\nB. K_eq (exact integer search to K=1024 when keq_tail.json exists)")
 try:
     kt = json.load(open("data/processed/keq_tail.json"))
 except FileNotFoundError:

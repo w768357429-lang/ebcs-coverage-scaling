@@ -1,16 +1,16 @@
 # Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc
 
-**Manuscript version:** v1.2.3 (2026-12-20) — revised for submission to *Wireless Networks*
-**Repository version:** v1.2.3 (updated 2026-12-20)
+**Manuscript version:** v1.2.5 (2026-12-20), revised for submission to *Wireless Networks*
+**Repository version:** v1.2.5 (updated 2026-12-20)
 **Repository:** https://github.com/w768357429-lang/ebcs-coverage-scaling
 
-**Version note:** v1.2.3 adds paired receiver-level 95% confidence intervals and a tie rule for the co-channel $B=16$ winner comparisons, corrects the interference winner summary, clarifies the density-slope and always-awake scope statements, corrects Table 2 provenance, and reports the $p_a=0.1$ block-wake-gate results. v1.2.2 extends the robustness-check grid to correlation $\rho \in {0.8, 0.95, 0.99}$
+**Version note:** v1.2.5 aligns the output-table filenames with the manuscript numbering (`table5_theta.csv` and `table6_duty_cycle.csv`), extends the integer $K_{\mathrm{eq}}$ search from 512 to 1024 copies, removing the right-censored $+12$ dB point at $\rho=0.99$ ($K_{\mathrm{eq}}=793$, 95% paired-bootstrap interval 766-820); adds a three-seed independent replication of the equal-budget winners; and adds a 200,000-receiver block-wake check that resolves the $p_a=0.1$, four-copy $\rho=0.5$ and $0.8$ comparisons. v1.2.4 corrects the Table 1 precision note, clarifies that the 2-4 duty-cycled exchange range includes the +12 dB step, labels the theta restricted-window error as in-sample, qualifies the single-correlation budget result and block-gate point-estimate comparisons, aligns the logarithmic-law units and window notation, separates the Table 1 and Table 7 slope windows, removes an unsupported exchange-invariance statement, clarifies seed provenance and the equal-budget selection protocol, and fixes the duplicate ICC booktitle string and the shadowing-measurement wording. v1.2.3 adds paired receiver-level 95% confidence intervals and a tie rule for the co-channel $B=16$ winner comparisons, corrects the interference winner summary, clarifies the density-slope and always-awake scope statements, corrects Table 2 provenance, and reports the $p_a=0.1$ block-wake-gate results. v1.2.2 extends the robustness-check grid to correlation $\rho \in {0.8, 0.95, 0.99}$
 and duty cycle $p_a \in {1, 0.3}$ for co-channel interference, and to $p_a \in {0.3, 0.1}$
 and $\rho \in {0.5, 0.8, 0.95, 0.99}$ for block wake gates, and aligns the manuscript
 with the current repository version. v1.2.1 added the robustness-check script and results behind the
 interference, block-wake-gate and calibration sensitivity statements, paired-bootstrap
-intervals for the equal-budget winner margins, the corrected sigma = 6 dB Table 5
-artifact, the interference per-doubling column, and explicit seed provenance. v1.2.0
+intervals for the equal-budget winner margins, the corrected sigma = 6 dB duty-cycle
+table artifact, the interference per-doubling column, and explicit seed provenance. v1.2.0
 added paired receiver-bootstrap intervals for the integer exchange count
 $K_{\mathrm{eq}}$ and leave-one-setting-out validation of the exceedance exponent
 $\theta$.
@@ -43,20 +43,21 @@ code/
   08_mcs7_reference.py       robustness check with MCS7 as the reference
   09_figure.py               Figure 1 (current manuscript figure; vector PDF, TrueType fonts)
   10_tables.py               derived tables -> output/tables/*.csv
-  11_reviewer_recompute.py   exact integer K_eq (up to 512) and equal-budget table
+  11_reviewer_recompute.py   exact integer K_eq (up to 1024) and equal-budget table
   12_single_vs_population.py single-receiver vs population curves
   13_equal_budget_figure.py  Figure 2 (current manuscript figure; equal-budget duty-cycle reversal)
   14_keq_uncertainty.py      paired receiver-bootstrap 95% intervals for K_eq (B=2000)
   15_theta_holdout.py        leave-one-setting-out and leave-one-group-out theta validation
   16_robustness_checks.py    interference exchange, block wake-gate and calibration sensitivity
   17_equal_budget_ci.py      paired receiver-bootstrap intervals for equal-budget winner margins
+  18_independent_seed.py     three-seed replication of the equal-budget winners
+  19_block_wake_precision.py 200,000-receiver block-wake B=16 check at p_a=0.1
   utils.py                   model constants and the simulation seed
 output/
   tables/                    one CSV per manuscript table
   figures/fig1.pdf
   figures/fig2.pdf
   EXPECTED.md                the values to check after a run
-docs/AUDIT_before.md         packaging audit of the source project
 ```
 
 ## Reproduction
@@ -89,11 +90,12 @@ exponent 3.4, receivers at distances uniform in [10, 400] m (40,000 per configur
 AR(1) log-normal shadowing with sigma in {4, 6, 8} dB and lag-1 correlation in
 {0, 0.5, 0.8, 0.95, 0.99}, wake-up Bernoulli with duty cycle in {1, 0.3, 0.1}, link
 margin g in {0, 3, 6, 9} dB plus the MCS-anchored values used in the airtime study, and
-K in {1, 2, 4, 8, 16, 32, 64} with a tail study up to 512. The canonical tables and most
+K in {1, 2, 4, 8, 16, 32, 64}, with the exchange search up to 1024 and the tail study up to 512. The canonical tables and most
 artifacts use `numpy.random.default_rng(20261205)`. Additional seeds are documented in
 `data/DATA_DICTIONARY.md`: 7 for the tail-growth study, 11 for the single-versus-population
-figure data, 20261206/20261207 for the revision sensitivity runs, and 20261219 for the
-paired receiver-bootstrap resamples. Runs are bit-reproducible on the same NumPy major
+figure data, 20261206/20261207 for the revision sensitivity runs, 20261219 for the
+paired receiver-bootstrap resamples, 20261221-20261223 for the independent-seed budget
+replication, and 20261224 for the 200,000-receiver block-wake check. Runs are bit-reproducible on the same NumPy major
 version.
 
 ## Ethics
@@ -116,7 +118,7 @@ the column and key meanings.
   author = {Wu, Junyi and Li, Wenhao and Chen, Jiayang and He, Lei and Hu, Bingli},
   title  = {Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc},
   year   = {2026},
-  version = {1.2.3},
+  version = {1.2.5},
   note   = {Code and data for the manuscript prepared for Wireless Networks}
 }
 ```

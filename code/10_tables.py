@@ -81,7 +81,15 @@ for row in eq["rows"]:
 write("table4_equal_budget.csv",
       ["B", "p_a", "nominal", "MCS3", "MCS2", "MCS1", "MCS0", "best"], rows)
 
-# Table 5: duty cycle (rho=0, g=0)
+# Table 5: exceedance exponent, in-sample and held-out MAE, and ESS baselines
+rows = []
+for r in rhos:
+    d = theta[r]
+    cv = theta_cv["by_rho"][r]
+    rows.append([r, d["theta"], d["MAE"], cv["mae_leave_one_setting"], d["MAE_naive"], d["MAE_ess"]])
+write("table5_theta.csv", ["rho", "theta", "MAE_fit", "MAE_holdout", "MAE_iid", "MAE_ess"], rows)
+
+# Table 6: duty cycle (rho=0, g=0)
 sel = [g for g in grid if float(g["rho"]) == 0.0 and float(g["sigma"]) == 6.0
        and float(g["gain_db"]) == 0.0]
 rows = []
@@ -91,15 +99,7 @@ for pa in ("1.0", "0.3", "0.1"):
         hit = [g for g in sel if float(g["p_awake"]) == float(pa) and g["K"] == K]
         vals.append(round(float(hit[0]["coverage"]), 4))
     rows.append([pa] + vals)
-write("table5_duty_cycle.csv", ["p_awake", "K1", "K8", "K16", "K64"], rows)
-
-# Table 6: exceedance exponent, in-sample and held-out MAE, and ESS baselines
-rows = []
-for r in rhos:
-    d = theta[r]
-    cv = theta_cv["by_rho"][r]
-    rows.append([r, d["theta"], d["MAE"], cv["mae_leave_one_setting"], d["MAE_naive"], d["MAE_ess"]])
-write("table6_theta.csv", ["rho", "theta", "MAE_fit", "MAE_holdout", "MAE_iid", "MAE_ess"], rows)
+write("table6_duty_cycle.csv", ["p_awake", "K1", "K8", "K16", "K64"], rows)
 
 # Table 7: interference
 rows = []

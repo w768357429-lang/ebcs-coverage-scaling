@@ -1,9 +1,9 @@
 """Recompute exchange rates on every integer K and equal-airtime-budget curves.
 
-Addresses the review checks on K_eq grid truncation and on fixed-budget comparisons.
+Computes integer K_eq without grid truncation and evaluates fixed-budget comparisons.
 All simulations use the paper's model and seed; no external data.
 Outputs:
-  data/processed/keq_tail.json      K_eq on integer K (1..512) for p_a in {1, 0.3, 0.1}
+  data/processed/keq_tail.json      K_eq on integer K (1..1024) for p_a in {1, 0.3, 0.1}
   data/processed/equal_budget.json  C(B;0) versus C(floor(B/r);g), B in {16,32,64}
 """
 import json
@@ -15,7 +15,7 @@ SIGMA = 6.0
 PT, PN, PL0, NEXP, THR = 20.0, -95.0, 40.0, 3.4, 5.0
 RHOS = [0.0, 0.5, 0.8, 0.95, 0.99]
 PAS = [1.0, 0.3, 0.1]
-KMAX = 512
+KMAX = 1024
 GAINS = [0.0, 3.0, 4.0, 6.0, 7.0, 9.0, 12.0]
 # MCS4 reference: target MCS, gain g, airtime ratio r
 STEPS = [("MCS3", 4.0, 1.5), ("MCS2", 7.0, 2.0), ("MCS1", 9.0, 3.0), ("MCS0", 12.0, 6.0)]
@@ -69,8 +69,8 @@ for pa in PAS:
             k_int, k_interp = crossing(curves[0.0], target)
             cells[str(g)] = {
                 "target_C1": round(target, 5),
-                "k_eq_int": k_int if k_int is not None else ">512",
-                "k_eq_interp": k_interp if k_interp is not None else ">512",
+                "k_eq_int": k_int if k_int is not None else ">1024",
+                "k_eq_interp": k_interp if k_interp is not None else ">1024",
                 "C_at_k_eq": round(curves[0.0][k_int - 1], 5) if k_int is not None else None,
             }
         keq["by_pa"][str(pa)][str(rho)] = cells

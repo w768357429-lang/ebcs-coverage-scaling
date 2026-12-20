@@ -1,4 +1,4 @@
-"""Final robustness checks requested after the second story review.
+"""Robustness checks for interference, wake-gate correlation and calibration sensitivity.
 
 A. Co-channel interference: K_eq for +6 dB and B=16 ranking at rho in {0.8, 0.95, 0.99},
    p_a in {1, 0.3}, for no interference and 10 interferers (bursty q=0.1/0.3, always-on,

@@ -2,8 +2,8 @@
 
 Fits C(K; rho) ~= C_iid(theta(rho) * K) by minimum mean absolute error over all
 (sigma, g, p_a) cells and K in {2,4,8,16,32,64}, using the exact population
-probabilities over the 40,000 simulated receivers. This is the fit reported in Table 6
-of the manuscript and is consistent with code/06_revision_checks.py (part D).
+probabilities over the 40,000 simulated receivers. This is the fit reported in Table 5
+of the manuscript and agrees with the theta fit in code/06_revision_checks.py.
 """
 import csv
 import json

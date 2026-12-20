@@ -1,6 +1,6 @@
-"""E. Documented co-channel interference model for the revision (tech stage).
+"""Co-channel interference model.
 
-Model (now fully specified so Table 5 is reproducible):
+The model is specified as follows:
   - n_int interferers placed uniformly at distance U(10,400) m from the receiver;
   - every interferer uses the same transmit power P_t = 20 dBm and the same log-distance path loss;
   - each interferer has a static log-normal shadowing term N(0, 6 dB) drawn once per realisation;

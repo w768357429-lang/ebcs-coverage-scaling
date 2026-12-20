@@ -17,5 +17,7 @@ python code/14_keq_uncertainty.py
 python code/15_theta_holdout.py
 python code/16_robustness_checks.py
 python code/17_equal_budget_ci.py
+python code/18_independent_seed.py
+python code/19_block_wake_precision.py
 python code/10_tables.py
 echo "All outputs written to output/. Compare with output/EXPECTED.md."

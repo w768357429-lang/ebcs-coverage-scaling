@@ -2,9 +2,8 @@
 
 theta is fitted on the 216 MC cells per rho (36 settings of sigma, MCS gain and
 p_a times 6 values of K) by minimising MAE between MC coverage and
-1 - mean_d[(1 - p(d))^(theta*K)]. To check that the reported MAE is not only an
-in-sample fit, refit theta on training folds and evaluate on the held-out
-settings:
+1 - mean_d[(1 - p(d))^(theta*K)]. To assess out-of-sample error, refit theta on
+training folds and evaluate on the held-out settings:
   - leave-one-setting-out (36 folds over (sigma, gain_db, p_awake))
   - leave-one-sigma-out (3 folds)
   - leave-one-gain-out (4 folds)

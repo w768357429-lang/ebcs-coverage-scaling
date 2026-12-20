@@ -20,7 +20,7 @@ PT, PN, PL0, NEXP, THR = 20.0, -95.0, 40.0, 3.4, 5.0
 RHOS = [0.0, 0.5, 0.8, 0.95, 0.99]
 PAS = [1.0, 0.3]
 GAINS = [3.0, 4.0, 6.0, 7.0, 9.0, 12.0]
-KMAX = 512
+KMAX = 1024
 B = 2000
 
 
@@ -78,14 +78,14 @@ def main():
                 if tgt > cdf[-1]:
                     k_point = KMAX + 1
                 rep = ref["by_pa"][str(pa)][str(rho)][str(g)]["k_eq_int"]
-                rep_str = ">512" if k_point == KMAX + 1 else str(k_point)
+                rep_str = ">1024" if k_point == KMAX + 1 else str(k_point)
                 if str(rep) != rep_str:
                     raise RuntimeError(f"K_eq mismatch pa={pa} rho={rho} g={g}: {rep} vs {rep_str}")
                 cells[str(g)] = {
                     "k_eq_int": rep,
                     "boot_median": None,
                     "ci95": None,
-                    "ci95_over_512": False,
+                    "ci95_over_kmax": False,
                 }
             boot = np.zeros((B, len(GAINS)), dtype=np.int16)
             for b in range(B):
@@ -103,7 +103,7 @@ def main():
                 med = float(np.median(vals))
                 cell = cells[str(g)]
                 cell["boot_median"] = med
-                cell["ci95_over_512"] = bool(hi_i >= KMAX + 1)
+                cell["ci95_over_kmax"] = bool(hi_i >= KMAX + 1)
                 cell["ci95"] = [lo_i, hi_i]
                 if g in (3.0, 6.0, 9.0):
                     table2_halfwidths.append((hi_i - lo_i) / 2.0)

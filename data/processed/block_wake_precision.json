@@ -1,0 +1,130 @@
+{
+ "method": "fresh-seed high-precision block-wake B=16 check; paired receiver-level 95% normal-approximation CI",
+ "seed": 20261224,
+ "N": 200000,
+ "p_a": 0.1,
+ "block_length": 4,
+ "sigma": 6.0,
+ "rows": [
+  {
+   "rho": 0.5,
+   "seed": 20261224,
+   "N": 200000,
+   "p_a": 0.1,
+   "block_length": 4,
+   "k_eq_g6": 3,
+   "coverage_b16": {
+    "nominal": 0.15832,
+    "MCS3": 0.14771,
+    "MCS2": 0.15294,
+    "MCS1": 0.12494,
+    "MCS0": 0.08667
+   },
+   "best": "nominal",
+   "runner_up": "MCS2",
+   "margin": 0.005375,
+   "margin_ci95": [
+    0.003925,
+    0.006825
+   ],
+   "tie_at_95": false,
+   "mcs2_minus_nominal": -0.005375,
+   "mcs2_minus_nominal_ci95": [
+    -0.006825,
+    -0.003925
+   ],
+   "mcs2_vs_nominal_tie": false,
+   "mcs2_vs_nominal_se": 0.00074
+  },
+  {
+   "rho": 0.8,
+   "seed": 20261224,
+   "N": 200000,
+   "p_a": 0.1,
+   "block_length": 4,
+   "k_eq_g6": 3,
+   "coverage_b16": {
+    "nominal": 0.14525,
+    "MCS3": 0.13648,
+    "MCS2": 0.14175,
+    "MCS1": 0.11775,
+    "MCS0": 0.08399
+   },
+   "best": "nominal",
+   "runner_up": "MCS2",
+   "margin": 0.003505,
+   "margin_ci95": [
+    0.002117,
+    0.004893
+   ],
+   "tie_at_95": false,
+   "mcs2_minus_nominal": -0.003505,
+   "mcs2_minus_nominal_ci95": [
+    -0.004893,
+    -0.002117
+   ],
+   "mcs2_vs_nominal_tie": false,
+   "mcs2_vs_nominal_se": 0.000708
+  },
+  {
+   "rho": 0.95,
+   "seed": 20261224,
+   "N": 200000,
+   "p_a": 0.1,
+   "block_length": 4,
+   "k_eq_g6": 3,
+   "coverage_b16": {
+    "nominal": 0.13145,
+    "MCS3": 0.12597,
+    "MCS2": 0.13162,
+    "MCS1": 0.1113,
+    "MCS0": 0.08188
+   },
+   "best": "MCS2",
+   "runner_up": "nominal",
+   "margin": 0.000175,
+   "margin_ci95": [
+    -0.001167,
+    0.001517
+   ],
+   "tie_at_95": true,
+   "mcs2_minus_nominal": 0.000175,
+   "mcs2_minus_nominal_ci95": [
+    -0.001167,
+    0.001517
+   ],
+   "mcs2_vs_nominal_tie": true,
+   "mcs2_vs_nominal_se": 0.000685
+  },
+  {
+   "rho": 0.99,
+   "seed": 20261224,
+   "N": 200000,
+   "p_a": 0.1,
+   "block_length": 4,
+   "k_eq_g6": 4,
+   "coverage_b16": {
+    "nominal": 0.12302,
+    "MCS3": 0.11946,
+    "MCS2": 0.12588,
+    "MCS1": 0.10786,
+    "MCS0": 0.08067
+   },
+   "best": "MCS2",
+   "runner_up": "nominal",
+   "margin": 0.00286,
+   "margin_ci95": [
+    0.00154,
+    0.00418
+   ],
+   "tie_at_95": false,
+   "mcs2_minus_nominal": 0.00286,
+   "mcs2_minus_nominal_ci95": [
+    0.00154,
+    0.00418
+   ],
+   "mcs2_vs_nominal_tie": false,
+   "mcs2_vs_nominal_se": 0.000674
+  }
+ ]
+}

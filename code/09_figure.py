@@ -60,7 +60,9 @@ styles = {
     0.99: ("#CC79A7", "D", (0, (3, 1, 1, 1))),
 }
 fig, ax = plt.subplots(1, 2, figsize=(5.4, 2.15))
-fig.subplots_adjust(left=0.105, right=0.985, top=0.95, bottom=0.24, wspace=0.42)
+fig.subplots_adjust(left=0.105, right=0.985, top=0.90, bottom=0.24, wspace=0.42)
+ax[0].set_title("(a)", fontsize=9.8)
+ax[1].set_title("(b)", fontsize=9.8)
 for rho in rhos:
     sel = sorted([r for r in rows if r["rho"] == rho and r["sigma"] == 6.0
                   and r["gain_db"] == 0.0 and r["p_awake"] == 1.0], key=lambda r: r["K"])

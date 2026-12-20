@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the manuscript."
 type: software
 title: "Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc"
-version: 1.2.3
+version: 1.2.5
 date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/w768357429-lang/ebcs-coverage-scaling"
