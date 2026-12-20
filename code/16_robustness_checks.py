@@ -1,11 +1,12 @@
-"""Robustness checks: co-channel interference, block wake-up gates and calibration sensitivity.
+"""Final robustness checks requested after the second story review.
 
-A. Co-channel interference: K_eq for +6 dB and B=16 ranking at rho=0.95, p_a=1,
-   for no interference and 10 interferers (bursty q=0.1/0.3, always-on, always-on fading).
+A. Co-channel interference: K_eq for +6 dB and B=16 ranking at rho in {0.8, 0.95, 0.99},
+   p_a in {1, 0.3}, for no interference and 10 interferers (bursty q=0.1/0.3, always-on,
+   always-on fading).
 B. Awake-gate correlation: independent per-copy gate vs block gates of length 4 and 8
-   at p_a=0.3, rho=0.8 (B=16 ranking) and rho=0.8/0.95 (K_eq for +6 dB).
+   at p_a in {0.3, 0.1}, rho in {0.5, 0.8, 0.95, 0.99} (K_eq for +6 dB and B=16 ranking).
 C. Calibration sensitivity: gamma0 in {3,5,7} dB and cell radius in {300,400,500} m,
-   at rho=0.8, p_a in {1,0.3}; K_eq for MCS step-down points and B=16 ranking.
+   at rho=0.8, p_a in {1,0.3}; K_eq for MCS4 steps and B=16 ranking.
 
 Same model, N=40,000, seed=20261205 as the canonical runs. Output:
   data/processed/robustness_checks.json
@@ -40,7 +41,7 @@ def b16_block(values, K=16):
     return out
 
 
-def run_interference(n_int, mode, q=0.0, kmax=512):
+def run_interference(n_int, mode, q=0.0, kmax=512, rho=0.95, pa=1.0):
     rng = np.random.default_rng(SEED)
     d = rng.uniform(10.0, 400.0, N)
     if n_int:
@@ -81,10 +82,19 @@ def run_interference(n_int, mode, q=0.0, kmax=512):
 
         s_dbm = s_path + x
         sinr_db = 10.0 * np.log10(10.0 ** (s_dbm / 10.0) / (i_mw + n0))
-        hit0 |= sinr_db >= THR
-        hit6 |= sinr_db >= THR - 6.0
+        awake = None if pa >= 1.0 else (rng.random(N) < pa)
+        ok0 = sinr_db >= THR
+        ok6 = sinr_db >= THR - 6.0
+        if awake is not None:
+            ok0 = ok0 & awake
+            ok6 = ok6 & awake
+        hit0 |= ok0
+        hit6 |= ok6
         for g in hits:
-            hits[g] |= sinr_db >= (THR - g)
+            okg = sinr_db >= (THR - g)
+            if awake is not None:
+                okg = okg & awake
+            hits[g] |= okg
         if k == 1:
             target6 = float(hit6.mean())
         if keq6 is None and hit0.mean() >= target6:
@@ -101,7 +111,7 @@ def run_interference(n_int, mode, q=0.0, kmax=512):
                 "g12": float(hits[12.0].mean()),
             }
         if k < kmax:
-            x = 0.95 * x + np.sqrt(1.0 - 0.95 ** 2) * rng.normal(0.0, SIGMA, N)
+            x = rho * x + np.sqrt(1.0 - rho ** 2) * rng.normal(0.0, SIGMA, N)
 
     # B=16 uses coverage at exact K: nominal 16, MCS3 10, MCS2 8, MCS1 5, MCS0 2.
     b16 = {
@@ -117,6 +127,8 @@ def run_interference(n_int, mode, q=0.0, kmax=512):
         "n_int": n_int,
         "mode": mode,
         "q": q,
+        "rho": rho,
+        "pa": pa,
         "target_C1_g6": round(target6, 5),
         "k_eq_g6": keq6 if keq6 is not None else ">512",
         "coverage_at": {"K1": snaps["1"], "K4": snaps["4"], "K16": snaps["16"], "K64": snaps["64"]},
@@ -242,27 +254,31 @@ def run_calibration(gamma0, dmax, rho=0.8, pa=1.0, kmax=512):
 
 out = {"meta": {"N": N, "seed": SEED, "sigma": SIGMA}, "interference": [], "wake_gate": [], "calibration": []}
 
-print("A. interference K_eq (g=6 dB) and B=16 at rho=0.95, pa=1", flush=True)
-for n_int, mode, q in [
-    (0, "none", 0.0),
-    (10, "bursty", 0.1),
-    (10, "bursty", 0.3),
-    (10, "always", 0.0),
-    (10, "always-fad", 0.0),
-]:
-    r = run_interference(n_int, mode if n_int else "none", q)
-    out["interference"].append(r)
-    best = r["b16"]["best"]
-    best_val = r["b16"]["nominal"] if best == "nominal" else r["b16"][best]["coverage"]
-    print(f"  n={n_int} {mode} q={q}: K_eq={r['k_eq_g6']}, B16 best={best} ({best}={best_val:.3f})", flush=True)
+print("A. interference K_eq (g=6 dB) and B=16 across rho and pa", flush=True)
+for rho in (0.8, 0.95, 0.99):
+    for pa in (1.0, 0.3):
+        for n_int, mode, q in [
+            (0, "none", 0.0),
+            (10, "bursty", 0.1),
+            (10, "bursty", 0.3),
+            (10, "always", 0.0),
+            (10, "always-fad", 0.0),
+        ]:
+            r = run_interference(n_int, mode if n_int else "none", q, rho=rho, pa=pa)
+            out["interference"].append(r)
+            best = r["b16"]["best"]
+            best_val = r["b16"]["nominal"] if best == "nominal" else r["b16"][best]["coverage"]
+            print(f"  rho={rho} pa={pa} n={n_int} {mode} q={q}: K_eq={r['k_eq_g6']}, "
+                  f"B16 best={best} ({best}={best_val:.3f})", flush=True)
 
-print("B. awake-gate correlation at pa=0.3", flush=True)
-for rho in (0.8, 0.95):
-    for mode, L in [("independent", None), ("block", 4), ("block", 8)]:
-        r = run_wake(0.3, rho, mode, L=L)
-        out["wake_gate"].append(r)
-        print(f"  rho={rho} {mode}{'' if L is None else '-L'+str(L)}: K_eq_g6={r['k_eq']['6.0']}, "
-              f"B16 best={r['b16']['best']} nominal={r['b16']['nominal']:.3f}", flush=True)
+print("B. awake-gate correlation", flush=True)
+for pa in (0.3, 0.1):
+    for rho in (0.5, 0.8, 0.95, 0.99):
+        for mode, L in [("independent", None), ("block", 4), ("block", 8)]:
+            r = run_wake(pa, rho, mode, L=L)
+            out["wake_gate"].append(r)
+            print(f"  pa={pa} rho={rho} {mode}{'' if L is None else '-L'+str(L)}: K_eq_g6={r['k_eq']['6.0']}, "
+                  f"B16 best={r['b16']['best']} nominal={r['b16']['nominal']:.3f}", flush=True)
 
 print("C. calibration sensitivity at rho=0.8", flush=True)
 for gamma0, dmax in [(5.0, 400.0), (3.0, 400.0), (7.0, 400.0), (5.0, 300.0), (5.0, 500.0)]:
