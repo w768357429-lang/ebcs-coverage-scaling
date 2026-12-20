@@ -1,0 +1,131 @@
+{
+ "method": "paired receiver bootstrap over equal-budget candidates; winner-minus-runner-up difference",
+ "base_seed": 20261205,
+ "bootstrap_seed": 20261219,
+ "N": 40000,
+ "B": 2000,
+ "sigma": 6.0,
+ "rho": 0.8,
+ "rows": [
+  {
+   "B": 16,
+   "p_a": 1.0,
+   "coverage": {
+    "nominal": 0.4925,
+    "MCS3": 0.5845,
+    "MCS2": 0.6699,
+    "MCS1": 0.6931,
+    "MCS0": 0.7142
+   },
+   "best": "MCS0",
+   "runner_up": "MCS1",
+   "margin": 0.02112,
+   "diff_ci95": [
+    0.01815,
+    0.02407
+   ],
+   "best_bootstrap_frequency": 1.0,
+   "tie_at_95": false
+  },
+  {
+   "B": 32,
+   "p_a": 1.0,
+   "coverage": {
+    "nominal": 0.5715,
+    "MCS3": 0.6806,
+    "MCS2": 0.763,
+    "MCS1": 0.7765,
+    "MCS0": 0.8035
+   },
+   "best": "MCS0",
+   "runner_up": "MCS1",
+   "margin": 0.02693,
+   "diff_ci95": [
+    0.02387,
+    0.02998
+   ],
+   "best_bootstrap_frequency": 1.0,
+   "tie_at_95": false
+  },
+  {
+   "B": 64,
+   "p_a": 1.0,
+   "coverage": {
+    "nominal": 0.6539,
+    "MCS3": 0.7733,
+    "MCS2": 0.8587,
+    "MCS1": 0.8739,
+    "MCS0": 0.8777
+   },
+   "best": "MCS0",
+   "runner_up": "MCS1",
+   "margin": 0.00375,
+   "diff_ci95": [
+    0.00073,
+    0.0067
+   ],
+   "best_bootstrap_frequency": 0.992,
+   "tie_at_95": false
+  },
+  {
+   "B": 16,
+   "p_a": 0.3,
+   "coverage": {
+    "nominal": 0.4046,
+    "MCS3": 0.4684,
+    "MCS2": 0.5304,
+    "MCS1": 0.4953,
+    "MCS0": 0.3425
+   },
+   "best": "MCS2",
+   "runner_up": "MCS1",
+   "margin": 0.03513,
+   "diff_ci95": [
+    0.0317,
+    0.0386
+   ],
+   "best_bootstrap_frequency": 1.0,
+   "tie_at_95": false
+  },
+  {
+   "B": 32,
+   "p_a": 0.3,
+   "coverage": {
+    "nominal": 0.4824,
+    "MCS3": 0.5762,
+    "MCS2": 0.6515,
+    "MCS1": 0.645,
+    "MCS0": 0.5871
+   },
+   "best": "MCS2",
+   "runner_up": "MCS1",
+   "margin": 0.0065,
+   "diff_ci95": [
+    0.00345,
+    0.0095
+   ],
+   "best_bootstrap_frequency": 1.0,
+   "tie_at_95": false
+  },
+  {
+   "B": 64,
+   "p_a": 0.3,
+   "coverage": {
+    "nominal": 0.5649,
+    "MCS3": 0.6764,
+    "MCS2": 0.7585,
+    "MCS1": 0.7739,
+    "MCS0": 0.7525
+   },
+   "best": "MCS1",
+   "runner_up": "MCS2",
+   "margin": 0.01535,
+   "diff_ci95": [
+    0.01225,
+    0.01832
+   ],
+   "best_bootstrap_frequency": 1.0,
+   "tie_at_95": false
+  }
+ ]
+}
