@@ -1,0 +1,70 @@
+{
+ "method": "leave-one-group-out refit of theta; MAE evaluated on held-out cells",
+ "theta_grid": {
+  "min": 0.02,
+  "max": 1.5,
+  "n": 149
+ },
+ "window_K": [
+  2,
+  4,
+  8,
+  16,
+  32,
+  64
+ ],
+ "base_seed": 20261205,
+ "n_settings": 36,
+ "by_rho": {
+  "0.0": {
+   "theta": 1.0,
+   "mae_in_sample": 0.0011,
+   "mae_leave_one_setting": 0.0011,
+   "mae_leave_sigma": 0.0011,
+   "mae_leave_gain": 0.0011,
+   "mae_leave_pa": 0.0011,
+   "theta_loo_setting_min": 1.0,
+   "theta_loo_setting_max": 1.0
+  },
+  "0.5": {
+   "theta": 0.95,
+   "mae_in_sample": 0.0118,
+   "mae_leave_one_setting": 0.0123,
+   "mae_leave_sigma": 0.0118,
+   "mae_leave_gain": 0.0119,
+   "mae_leave_pa": 0.0157,
+   "theta_loo_setting_min": 0.95,
+   "theta_loo_setting_max": 0.96
+  },
+  "0.8": {
+   "theta": 0.86,
+   "mae_in_sample": 0.0334,
+   "mae_leave_one_setting": 0.034,
+   "mae_leave_sigma": 0.0337,
+   "mae_leave_gain": 0.0336,
+   "mae_leave_pa": 0.0461,
+   "theta_loo_setting_min": 0.85,
+   "theta_loo_setting_max": 0.86
+  },
+  "0.95": {
+   "theta": 0.62,
+   "mae_in_sample": 0.0715,
+   "mae_leave_one_setting": 0.0749,
+   "mae_leave_sigma": 0.0725,
+   "mae_leave_gain": 0.0721,
+   "mae_leave_pa": 0.1008,
+   "theta_loo_setting_min": 0.62,
+   "theta_loo_setting_max": 0.68
+  },
+  "0.99": {
+   "theta": 0.53,
+   "mae_in_sample": 0.1062,
+   "mae_leave_one_setting": 0.1119,
+   "mae_leave_sigma": 0.1081,
+   "mae_leave_gain": 0.1072,
+   "mae_leave_pa": 0.1339,
+   "theta_loo_setting_min": 0.43,
+   "theta_loo_setting_max": 0.54
+  }
+ }
+}
