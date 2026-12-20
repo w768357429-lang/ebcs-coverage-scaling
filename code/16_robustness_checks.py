@@ -25,6 +25,15 @@ def pl(d):
     return PL0 + 10.0 * NEXP * np.log10(d)
 
 
+def paired_ci(a, b):
+    """Paired receiver-level 95% CI for the difference mean(a) - mean(b)."""
+    d = a.astype(np.int8) - b.astype(np.int8)
+    m = float(d.mean())
+    se = float(d.std(ddof=1) / np.sqrt(d.size))
+    z = 1.959963984540054
+    return [round(m - z * se, 5), round(m + z * se, 5)]
+
+
 def b16_block(values, K=16):
     """values: {g: coverage at K}. Return B=16 nominal and step-down values."""
     out = {"nominal": float(values[(0.0, K)])}
@@ -66,6 +75,7 @@ def run_interference(n_int, mode, q=0.0, kmax=512, rho=0.95, pa=1.0):
     keq6 = None
     target6 = None
     snaps = {}
+    b16_hits = {}
 
     for k in range(1, kmax + 1):
         if n_int == 0:
@@ -99,6 +109,15 @@ def run_interference(n_int, mode, q=0.0, kmax=512, rho=0.95, pa=1.0):
             target6 = float(hit6.mean())
         if keq6 is None and hit0.mean() >= target6:
             keq6 = k
+        if k in (2, 5, 8, 10, 16):
+            b16_hits[{2: "MCS0", 5: "MCS1", 8: "MCS2", 10: "MCS3", 16: "nominal"}[k]] = hit0.copy() if k == 16 else None
+            if k != 16:
+                b16_hits[{2: "MCS0", 5: "MCS1", 8: "MCS2", 10: "MCS3"}[k]] = {
+                    "MCS0": hits[12.0].copy(),
+                    "MCS1": hits[9.0].copy(),
+                    "MCS2": hits[7.0].copy(),
+                    "MCS3": hits[4.0].copy(),
+                }[{2: "MCS0", 5: "MCS1", 8: "MCS2", 10: "MCS3"}[k]]
         if k in (1, 2, 4, 5, 8, 10, 16, 64, 512):
             vals[("0.0", k)] = float(hit0.mean())
             for g in hits:
@@ -122,7 +141,15 @@ def run_interference(n_int, mode, q=0.0, kmax=512, rho=0.95, pa=1.0):
         "MCS0": {"g": 12.0, "r": 6.0, "K": 2, "coverage": snaps["2"]["g12"]},
     }
     vals_best = {"nominal": b16["nominal"], **{n: d["coverage"] for n, d in b16.items() if n != "nominal"}}
-    b16["best"] = max(vals_best, key=vals_best.get)
+    ranked = sorted(vals_best, key=vals_best.get, reverse=True)
+    best, second = ranked[0], ranked[1]
+    ci = paired_ci(b16_hits[best], b16_hits[second])
+    b16["best"] = best
+    b16["runner_up"] = second
+    b16["margin"] = round(vals_best[best] - vals_best[second], 5)
+    b16["margin_ci95"] = ci
+    b16["tie_at_95"] = bool(ci[0] <= 0.0 <= ci[1])
+    b16["ranking_criterion"] = "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
     return {
         "n_int": n_int,
         "mode": mode,
