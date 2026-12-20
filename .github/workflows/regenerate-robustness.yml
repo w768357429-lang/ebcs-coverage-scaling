@@ -2,6 +2,10 @@ name: regenerate-robustness
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'code/16_robustness_checks.py'
+      - '.github/workflows/regenerate-robustness.yml'
 
 permissions:
   contents: write
