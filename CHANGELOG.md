@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.3 — 2026-12-20
+
+- Added paired receiver-level 95% confidence intervals, winner-runner-up margins and a tie flag to the co-channel B=16 comparisons in `code/16_robustness_checks.py` and `data/processed/robustness_checks.json`.
+- Revised Section 5.7 to call a lead only when the paired interval excludes zero, report the rho=0.8/q=0.3 and rho=0.8/fading-always-on pairs as ties, and include the rho=0.95/q=0.3 MCS1 lead in the summary.
+- Clarified the rho=0 (10.1) and rho=0.5 (10.4) density slopes, added the always-awake qualifier to the 2.7-7.9 points-per-doubling range, corrected the provenance of Table 2, described the theta fit as using analytic conditional success probabilities, and reported the p_a=0.1 block-wake-gate results.
+
 ## v1.2.2 — 2026-12-20
 
 - Extended `code/16_robustness_checks.py` and `data/processed/robustness_checks.json`: interference K_eq and B=16 checks across rho in {0.8, 0.95, 0.99} and pa in {1, 0.3}; block wake-gate checks across pa in {0.3, 0.1} and rho in {0.5, 0.8, 0.95, 0.99}.

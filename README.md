@@ -1,10 +1,10 @@
 # Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc
 
-**Manuscript version:** v1.2.2 (2026-12-20) — revised for submission to *Wireless Networks*
-**Repository version:** v1.2.2 (updated 2026-12-20)
+**Manuscript version:** v1.2.3 (2026-12-20) — revised for submission to *Wireless Networks*
+**Repository version:** v1.2.3 (updated 2026-12-20)
 **Repository:** https://github.com/w768357429-lang/ebcs-coverage-scaling
 
-**Version note:** v1.2.2 extends the robustness-check grid to correlation $\rho \in {0.8, 0.95, 0.99}$
+**Version note:** v1.2.3 adds paired receiver-level 95% confidence intervals and a tie rule for the co-channel $B=16$ winner comparisons, corrects the interference winner summary, clarifies the density-slope and always-awake scope statements, corrects Table 2 provenance, and reports the $p_a=0.1$ block-wake-gate results. v1.2.2 extends the robustness-check grid to correlation $\rho \in {0.8, 0.95, 0.99}$
 and duty cycle $p_a \in {1, 0.3}$ for co-channel interference, and to $p_a \in {0.3, 0.1}$
 and $\rho \in {0.5, 0.8, 0.95, 0.99}$ for block wake gates, and aligns the manuscript
 with the current repository version. v1.2.1 added the robustness-check script and results behind the
@@ -116,7 +116,7 @@ the column and key meanings.
   author = {Wu, Junyi and Li, Wenhao and Chen, Jiayang and He, Lei and Hu, Bingli},
   title  = {Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc},
   year   = {2026},
-  version = {1.2.2},
+  version = {1.2.3},
   note   = {Code and data for the manuscript prepared for Wireless Networks}
 }
 ```

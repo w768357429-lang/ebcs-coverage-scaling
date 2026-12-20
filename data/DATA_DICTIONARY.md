@@ -55,7 +55,7 @@ Sensitivity, block-wake-gate and interference exchange checks from
 `code/16_robustness_checks.py` (base seed 20261205, N = 40,000, sigma = 6 dB). Sections:
 `meta`; `interference` (no interference and 10 interferers under bursty q = 0.1/0.3,
 static always-on and fading always-on, for rho in {0.8, 0.95, 0.99} and p_a in {1, 0.3}:
-`k_eq_g6`, K1/4/16/64 coverage and `b16` ranking);
+`k_eq_g6`, K1/4/16/64 coverage and `b16` ranking; each interference `b16` block also carries `runner_up`, `margin`, paired receiver-level `margin_ci95`, `tie_at_95` and `ranking_criterion`);
 `wake_gate` (independent versus length-4/8 block gates at p_a in {0.3, 0.1} and
 rho in {0.5, 0.8, 0.95, 0.99}: K_eq for g = 4/6/7/9/12 dB and B = 16 ranking);
 `calibration` (gamma0 in {3, 5, 7} dB and cell radius in {300, 400, 500} m at rho = 0.8,

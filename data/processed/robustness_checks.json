@@ -69,7 +69,15 @@
      "K": 2,
      "coverage": 0.714225
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.02112,
+    "margin_ci95": [
+     0.01798,
+     0.02427
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -136,7 +144,15 @@
      "K": 2,
      "coverage": 0.6302
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS0",
+    "margin": 0.00723,
+    "margin_ci95": [
+     0.00379,
+     0.01066
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -203,7 +219,15 @@
      "K": 2,
      "coverage": 0.4521
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS2",
+    "margin": 0.00095,
+    "margin_ci95": [
+     -0.00198,
+     0.00388
+    ],
+    "tie_at_95": true,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -270,7 +294,15 @@
      "K": 2,
      "coverage": 0.152725
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.00825,
+    "margin_ci95": [
+     0.00655,
+     0.00995
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -337,7 +369,15 @@
      "K": 2,
      "coverage": 0.164675
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS0",
+    "margin": 0.00145,
+    "margin_ci95": [
+     -0.00053,
+     0.00343
+    ],
+    "tie_at_95": true,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -404,7 +444,15 @@
      "K": 2,
      "coverage": 0.342525
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.03513,
+    "margin_ci95": [
+     0.03164,
+     0.03861
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -471,7 +519,15 @@
      "K": 2,
      "coverage": 0.2742
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.03988,
+    "margin_ci95": [
+     0.03646,
+     0.04329
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -538,7 +594,15 @@
      "K": 2,
      "coverage": 0.186375
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS3",
+    "margin": 0.03195,
+    "margin_ci95": [
+     0.02923,
+     0.03467
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -605,7 +669,15 @@
      "K": 2,
      "coverage": 0.070475
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.00442,
+    "margin_ci95": [
+     0.00281,
+     0.00604
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -672,7 +744,15 @@
      "K": 2,
      "coverage": 0.07185
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.00813,
+    "margin_ci95": [
+     0.00633,
+     0.00992
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -739,7 +819,15 @@
      "K": 2,
      "coverage": 0.687275
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.0641,
+    "margin_ci95": [
+     0.06134,
+     0.06686
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -806,7 +894,15 @@
      "K": 2,
      "coverage": 0.61755
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.03243,
+    "margin_ci95": [
+     0.02932,
+     0.03553
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -873,7 +969,15 @@
      "K": 2,
      "coverage": 0.4452
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS2",
+    "margin": 0.01477,
+    "margin_ci95": [
+     0.01217,
+     0.01738
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -940,7 +1044,15 @@
      "K": 2,
      "coverage": 0.1454
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.01905,
+    "margin_ci95": [
+     0.01755,
+     0.02055
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1007,7 +1119,15 @@
      "K": 2,
      "coverage": 0.160575
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.0066,
+    "margin_ci95": [
+     0.00481,
+     0.00839
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1074,7 +1194,15 @@
      "K": 2,
      "coverage": 0.339375
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.0179,
+    "margin_ci95": [
+     0.01462,
+     0.02118
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1141,7 +1269,15 @@
      "K": 2,
      "coverage": 0.27285
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.02895,
+    "margin_ci95": [
+     0.02572,
+     0.03218
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1208,7 +1344,15 @@
      "K": 2,
      "coverage": 0.18655
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.03173,
+    "margin_ci95": [
+     0.0288,
+     0.03465
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1275,7 +1419,15 @@
      "K": 2,
      "coverage": 0.069825
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 8e-05,
+    "margin_ci95": [
+     -0.00144,
+     0.00159
+    ],
+    "tie_at_95": true,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1342,7 +1494,15 @@
      "K": 2,
      "coverage": 0.0716
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.00488,
+    "margin_ci95": [
+     0.00315,
+     0.0066
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1409,7 +1569,15 @@
      "K": 2,
      "coverage": 0.67215
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.08855,
+    "margin_ci95": [
+     0.08576,
+     0.09134
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1476,7 +1644,15 @@
      "K": 2,
      "coverage": 0.61
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.04995,
+    "margin_ci95": [
+     0.04693,
+     0.05297
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1543,7 +1719,15 @@
      "K": 2,
      "coverage": 0.44175
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS0",
+    "margin": 0.01845,
+    "margin_ci95": [
+     0.01509,
+     0.02181
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1610,7 +1794,15 @@
      "K": 2,
      "coverage": 0.1407
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.02482,
+    "margin_ci95": [
+     0.0233,
+     0.02635
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1677,7 +1869,15 @@
      "K": 2,
      "coverage": 0.159175
     },
-    "best": "MCS0"
+    "best": "MCS0",
+    "runner_up": "MCS1",
+    "margin": 0.00918,
+    "margin_ci95": [
+     0.00747,
+     0.01088
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1744,7 +1944,15 @@
      "K": 2,
      "coverage": 0.3379
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.00737,
+    "margin_ci95": [
+     0.0042,
+     0.01055
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1811,7 +2019,15 @@
      "K": 2,
      "coverage": 0.272425
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.0214,
+    "margin_ci95": [
+     0.01824,
+     0.02456
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1878,7 +2094,15 @@
      "K": 2,
      "coverage": 0.185975
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.02777,
+    "margin_ci95": [
+     0.02486,
+     0.03069
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -1945,7 +2169,15 @@
      "K": 2,
      "coverage": 0.0697
     },
-    "best": "MCS1"
+    "best": "MCS1",
+    "runner_up": "MCS2",
+    "margin": 0.00228,
+    "margin_ci95": [
+     0.00081,
+     0.00374
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   },
   {
@@ -2012,7 +2244,15 @@
      "K": 2,
      "coverage": 0.071375
     },
-    "best": "MCS2"
+    "best": "MCS2",
+    "runner_up": "MCS1",
+    "margin": 0.00385,
+    "margin_ci95": [
+     0.00216,
+     0.00554
+    ],
+    "tie_at_95": false,
+    "ranking_criterion": "paired receiver-level 95% CI on best-minus-runner-up; tie_at_95 if CI includes 0"
    }
   }
  ],
