@@ -18,12 +18,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Apply v1.2.3 documentation updates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md'); s = p.read_text()
+          s = s.replace('**Manuscript version:** v1.2.2', '**Manuscript version:** v1.2.3')
+          s = s.replace('**Repository version:** v1.2.2', '**Repository version:** v1.2.3')
+          s = s.replace('**Version note:** v1.2.2 extends', '**Version note:** v1.2.3 adds paired receiver-level 95% confidence intervals and a tie rule for the co-channel $B=16$ winner comparisons, corrects the interference winner summary, clarifies the density-slope and always-awake scope statements, corrects Table 2 provenance, and reports the $p_a=0.1$ block-wake-gate results. v1.2.2 extends')
+          s = s.replace('version = {1.2.2}', 'version = {1.2.3}')
+          p.write_text(s)
+          p = Path('CITATION.cff'); p.write_text(p.read_text().replace('version: 1.2.2', 'version: 1.2.3'))
+          p = Path('CHANGELOG.md'); s = p.read_text()
+          entry = '''## v1.2.3 — 2026-12-20\n\n- Added paired receiver-level 95% confidence intervals, winner-runner-up margins and a tie flag to the co-channel B=16 comparisons in `code/16_robustness_checks.py` and `data/processed/robustness_checks.json`.\n- Revised Section 5.7 to call a lead only when the paired interval excludes zero, report the rho=0.8/q=0.3 and rho=0.8/fading-always-on pairs as ties, and include the rho=0.95/q=0.3 MCS1 lead in the summary.\n- Clarified the rho=0 (10.1) and rho=0.5 (10.4) density slopes, added the always-awake qualifier to the 2.7-7.9 points-per-doubling range, corrected the provenance of Table 2, described the theta fit as using analytic conditional success probabilities, and reported the p_a=0.1 block-wake-gate results.\n\n'''
+          if '## v1.2.3' not in s:
+              s = s.replace('## v1.2.2 — 2026-12-20', entry + '## v1.2.2 — 2026-12-20')
+          p.write_text(s)
+          p = Path('data/DATA_DICTIONARY.md'); s = p.read_text()
+          old = '`k_eq_g6`, K1/4/16/64 coverage and `b16` ranking);'
+          new = '`k_eq_g6`, K1/4/16/64 coverage and `b16` ranking; each interference `b16` block also carries `runner_up`, `margin`, paired receiver-level `margin_ci95`, `tie_at_95` and `ranking_criterion`);'
+          if 'margin_ci95' not in s:
+              s = s.replace(old, new)
+          p.write_text(s)
+          PY
       - run: pip install numpy scipy
       - run: python code/16_robustness_checks.py
-      - name: Commit regenerated data
+      - name: Commit regenerated data and docs
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add data/processed/robustness_checks.json
-          git diff --cached --quiet || git commit -m "Regenerate robustness_checks.json (v1.2.2)"
+          git add README.md CHANGELOG.md CITATION.cff data/DATA_DICTIONARY.md data/processed/robustness_checks.json
+          git diff --cached --quiet || git commit -m "Regenerate robustness_checks.json and sync v1.2.3 docs"
           git push
