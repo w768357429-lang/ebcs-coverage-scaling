@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the manuscript."
+type: software
+title: "Repeating or stepping down? Coverage scaling for opportunistic broadcast to duty-cycled receivers in IEEE 802.11bc"
+version: 1.2.1
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/w768357429-lang/ebcs-coverage-scaling"
+keywords:
+  - IEEE 802.11bc
+  - enhanced broadcast service
+  - coverage probability
+  - shadowing correlation
+  - duty cycling
+  - repetition
+authors:
+  - family-names: Wu
+    given-names: Junyi
+    email: wujunyi@jjput.edu.cn
+    affiliation: "Jiujiang Polytechnic University of Science and Technology"
+  - family-names: Li
+    given-names: Wenhao
+    affiliation: "Hong Kong Polytechnic University"
+  - family-names: Chen
+    given-names: Jiayang
+    affiliation: "INTI International University"
+  - family-names: He
+    given-names: Lei
+    affiliation: "Lanzhou Jiaotong University"
+  - family-names: Hu
+    given-names: Bingli
+    affiliation: "Jiujiang Polytechnic University of Science and Technology"
