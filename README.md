@@ -70,7 +70,7 @@ Run from the repository root:
 bash run_all.sh        # Linux / macOS
 ```
 
-The full pipeline takes a few minutes on a laptop (the grid step dominates). Each script
+The full pipeline takes about 8-10 minutes on a laptop (the grid step dominates). Each script
 writes into `data/processed/` or `output/`; nothing else is touched. A single script can be
 run on its own, e.g. `python code/10_tables.py` to re-derive the tables from the cached
 results in `data/processed/`.

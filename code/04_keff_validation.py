@@ -94,4 +94,4 @@ ax[1].grid(alpha=0.3, axis="y")
 
 fig.tight_layout()
 fig.savefig("data/processed/fig1_coverage.png", dpi=200)
-print("wrote data/fig1_coverage.png")
+print("wrote data/processed/fig1_coverage.png")
